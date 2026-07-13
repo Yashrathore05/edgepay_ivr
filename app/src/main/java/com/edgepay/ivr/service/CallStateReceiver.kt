@@ -14,20 +14,16 @@ import android.util.Log
  */
 class CallStateReceiver : BroadcastReceiver() {
 
+    interface CallStateListener {
+        fun onOutgoingCallStarted()
+        fun onCallConnected()
+        fun onCallEnded()
+        fun onIncomingCallRinging()
+        fun onIncomingCallAnswered()
+    }
+
     companion object {
         private const val TAG = "CallStateReceiver"
-
-        /**
-         * Listener interface for call state changes.
-         * Implementations must be thread-safe.
-         */
-        interface CallStateListener {
-            fun onOutgoingCallStarted()
-            fun onCallConnected()
-            fun onCallEnded()
-            fun onIncomingCallRinging()
-            fun onIncomingCallAnswered()
-        }
 
         @Volatile
         var listener: CallStateListener? = null
