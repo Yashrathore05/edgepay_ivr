@@ -6,6 +6,9 @@
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!-- Specify that telephony hardware is not strictly required so the app can compile on devices without calling functionality (e.g. tablets) -->
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+
     <application
         android:name=".EdgePayApp"
         android:allowBackup="false"
